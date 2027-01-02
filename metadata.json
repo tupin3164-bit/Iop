@@ -1,0 +1,6 @@
+{
+  "name": "NUMAN ai",
+  "description": "Futuristic multilingual AI assistant with Gemini Live voice, streaming chat, structured agent task planning, and cloud-synced history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

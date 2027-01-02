@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A multi-turn chat thread owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the conversation."
+        },
+        "provider": {
+          "type": "string",
+          "description": "AI provider identifier used by this thread."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Model identifier selected for this thread."
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "System instruction defining assistant persona and behavior."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Count of messages currently in the thread."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Optional short preview of the latest message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "provider",
+        "modelId",
+        "systemPrompt",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "MODEL", "SYSTEM"],
+          "description": "Message author role."
+        },
+        "content": {
+          "type": "string",
+          "description": "Plain text or Markdown message body."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Model identifier that generated this message."
+        },
+        "providerUsed": {
+          "type": "string",
+          "description": "Provider identifier that generated this message."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "Whether the message included a user-selected attachment."
+        },
+        "attachmentLabel": {
+          "type": "string",
+          "description": "Optional display label for the attached image or document."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "Optional flag indicating the message text was edited."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "content",
+        "modelUsed",
+        "providerUsed",
+        "hasAttachment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AgentTask": {
+      "title": "AgentTask",
+      "description": "A structured multi-step AI agent task plan requiring confirmation for consequential actions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "goal": {
+          "type": "string",
+          "description": "User-submitted task objective."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Concise plan summary or final execution summary."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PLANNED", "AWAITING_CONFIRMATION", "RUNNING", "COMPLETED", "CANCELLED", "FAILED"],
+          "description": "Lifecycle status of the agent task."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Bounded list of structured step maps containing stepId, title, detail, actionType, consequential, status, and result."
+        },
+        "requiresConfirmation": {
+          "type": "boolean",
+          "description": "Whether one or more steps require explicit user confirmation."
+        },
+        "confirmed": {
+          "type": "boolean",
+          "description": "Whether the user has confirmed execution of the plan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "goal",
+        "summary",
+        "status",
+        "steps",
+        "requiresConfirmation",
+        "confirmed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced non-secret user preferences. Third-party API keys remain strictly device-local.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "selectedProvider": {
+          "type": "string",
+          "enum": ["GEMINI", "OPENAI", "ANTHROPIC", "DEEPSEEK", "META_LLAMA", "CUSTOM"],
+          "description": "Active AI provider."
+        },
+        "selectedModelId": {
+          "type": "string",
+          "description": "Active model identifier."
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "ur", "ar", "hi"],
+          "description": "UI and default reply language code."
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["AURORA", "CYBER_CYAN", "NEBULA_VIOLET", "OBSIDIAN_EMERALD"],
+          "description": "Selected visual accent theme."
+        },
+        "ttsEnabled": {
+          "type": "boolean",
+          "description": "Whether automatic text-to-speech playback is enabled."
+        },
+        "autoSpeakLive": {
+          "type": "boolean",
+          "description": "Whether Live voice sessions default to audio response mode."
+        },
+        "systemPersona": {
+          "type": "string",
+          "description": "Default system instruction for new chats."
+        },
+        "historySyncEnabled": {
+          "type": "boolean",
+          "description": "Whether conversations are synced to Firestore."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "selectedProvider",
+        "selectedModelId",
+        "languageCode",
+        "accentTheme",
+        "ttsEnabled",
+        "autoSpeakLive",
+        "systemPersona",
+        "historySyncEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-owned chat conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/agentTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/AgentTask" },
+      "description": "Structured multi-step AI agent tasks created by the user."
+    },
+    "/users/{userId}/preferences/settings": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Non-secret synced preferences for the authenticated user."
+    }
+  }
+}
